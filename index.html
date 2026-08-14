@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>LiteratureMash — Ranking de clásicos</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="wrap hero">
+    <div class="eyebrow">BIBLIOTECA • LITERATURA OCCIDENTAL</div>
+
+    <h1>LiteratureMash</h1>
+
+    <p class="sub">
+      Comparación A/B para construir rankings de grandes obras clásicas
+      según perfil de lector y contexto de recomendación.
+    </p>
+
+    <div class="ornament">❦</div>
+  </header>
+
+
+  <main class="wrap grid">
+
+    <!-- =========================
+         1. CONFIGURACIÓN
+         ========================= -->
+
+    <section class="card">
+
+      <div class="section-number">I</div>
+
+      <h2>Configura</h2>
+
+      <p class="section-intro">
+        Selecciona el perfil del lector y el criterio desde el cual
+        quieres recomendar una obra.
+      </p>
+
+      <label for="segmentSelect">Perfil del lector</label>
+      <select id="segmentSelect"></select>
+
+      <label for="contextSelect">Contexto de recomendación</label>
+      <select id="contextSelect"></select>
+
+      <div class="row">
+        <button id="btnNewPair" class="ghost">
+          ↻ Nuevo duelo
+        </button>
+
+        <button id="btnReset" class="danger">
+          Reiniciar
+        </button>
+      </div>
+
+      <p class="hint">
+        Puedes cambiar el perfil o el contexto en cualquier momento.
+      </p>
+
+    </section>
+
+
+    <!-- =========================
+         2. VOTACIÓN
+         ========================= -->
+
+    <section class="card vote-card">
+
+      <div class="section-number">II</div>
+
+      <h2>Vota</h2>
+
+      <p id="question" class="question">
+        —
+      </p>
+
+      <div class="duel">
+
+        <button id="btnA" class="pick">
+
+          <span class="tag">A</span>
+
+          <span id="labelA" class="title">
+            —
+          </span>
+
+        </button>
+
+
+        <div class="vs">
+          <span>vs.</span>
+        </div>
+
+
+        <button id="btnB" class="pick">
+
+          <span class="tag">B</span>
+
+          <span id="labelB" class="title">
+            —
+          </span>
+
+        </button>
+
+      </div>
+
+      <p class="hint">
+        Elige la obra que recomendarías más. Cada decisión actualiza
+        el ranking mediante Elo.
+      </p>
+
+      <div class="row">
+
+        <button id="btnExport" class="ghost">
+          ↓ Exportar votos CSV
+        </button>
+
+        <button id="btnShowTop" class="primary">
+          Ver Top 10
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         3. RANKING
+         ========================= -->
+
+    <section class="card">
+
+      <div class="section-number">III</div>
+
+      <h2>Ranking</h2>
+
+      <p class="ranking-context">
+        Top 10 según el perfil y contexto seleccionados.
+      </p>
+
+      <div id="topBox" class="topbox"></div>
+
+      <p class="hint">
+        El ranking refleja las decisiones de quienes participan
+        en las comparaciones.
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <section class="wrap explanation">
+
+    <div class="card philosophy">
+
+      <div class="section-number">✦</div>
+
+      <h2>Una biblioteca que aprende de sus lectores</h2>
+
+      <p>
+        LiteratureMash no determina cuál es objetivamente la mejor obra
+        literaria. El ranking surge de las decisiones humanas tomadas
+        durante los duelos.
+      </p>
+
+      <p>
+        Las obras, los perfiles de lectores y las preguntas de
+        recomendación son decisiones de diseño. El algoritmo transforma
+        después esas decisiones en un ranking mediante el sistema Elo.
+      </p>
+
+      <p class="quote">
+        «Leer también es elegir.»
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <footer class="wrap foot">
+
+    <div class="ornament">❦</div>
+
+    <small>
+      LiteratureMash · Algoritmo de comparación A/B + Elo
+    </small>
+
+    <small>
+      Proyecto educativo sobre diseño de algoritmos de recomendación
+    </small>
+
+  </footer>
+
+
+  <script src="app.js"></script>
+
+</body>
+</html>
